@@ -41,13 +41,10 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 order에 맞는 Purchase를 찾기 위한 쿼리 N개 + OrderItemList를 찾기 위한 쿼리 N개가 추가로 나갈 것이다.
 즉, 1 + N + N 개의 쿼리가 데이터베이스로 전송된다.
 
-
-
-
 # 💡 해결 전략
 - QueryDsl을 활용하여 가시성을 높이며 쿼리 작성
 - fetch join을 적절히 활용하여 불필요한 쿼리 발생 제거
-
+- 📖 학습 자료: [실전! 스프링 부트와 JPA 활용2 - API 개발과 성능 최적화 - 조회 최적화](https://velog.io/@kjh980328/%EC%8B%A4%EC%A0%84-%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8%EC%99%80-JPA-%ED%99%9C%EC%9A%A92-API-%EA%B0%9C%EB%B0%9C%EA%B3%BC-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 # 🛠️ 해결 방법
 ```java
