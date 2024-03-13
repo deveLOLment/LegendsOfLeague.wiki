@@ -1,5 +1,5 @@
 # 🚧 문제 상황
-경기 일정, 경기에 출전하는 팀, 출전 선수 명단에 대한 데이터 필요
+경기 일정, 팀, 선수에 대한 데이터 필요
 # 💡 해결 전략
 [leaguepedia](https://lol.fandom.com/wiki/Help:Leaguepedia_API)에서 제공하는 api를 사용하여 필요한 데이터가 포함된 테이블 전체를 엑셀 파일에 저장 후 데이터 정규화를 거쳐 DB 구축
 # 🛠️ 해결 방법
@@ -41,12 +41,10 @@ with pd.ExcelWriter("lol_data.xlsx", mode='a', if_sheet_exists='overlay') as wri
 
         Sheet sheet = workbook.getSheet("Team");
 
-        // 각 행 순회 (헤더를 건너뜀)
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
             Row row = sheet.getRow(i);
 
             Map<String, String> rowData = new HashMap<>();
-            // 각 열 순회
             for (String columnName : columnIndexMap.keySet()) {
                 int columnIndex = columnIndexMap.get(columnName);
                 Cell cell = row.getCell(columnIndex);
@@ -61,7 +59,27 @@ with pd.ExcelWriter("lol_data.xlsx", mode='a', if_sheet_exists='overlay') as wri
 ...
 ```
 
-## 3. 가져온 팀 데이터를 DB에 저장
+## 3. 팀 엔티티 생성
+
+```java
+@Entity
+public class Team {
+
+    @Id
+    @GeneratedValue(strategy = IDENTITY)
+    @Column(name = "team_id")
+    private Long id;
+
+    private String teamName;
+    private String uniqueLine;
+
+    //현재 시즌에 등록된 팀의 로스터
+    @OneToMany(mappedBy = "team")
+    private List<Player> players = new ArrayList<>();
+}
+```
+
+## 4. 가져온 팀 데이터를 DB에 저장
 
 ```java
     ...
@@ -74,3 +92,5 @@ with pd.ExcelWriter("lol_data.xlsx", mode='a', if_sheet_exists='overlay') as wri
     }
     ...
 ```
+
+위 과정들과 동일한 과정을 거쳐 게임, 선수에 대한 데이터도 DB에 저장하여 DB구축 완료
