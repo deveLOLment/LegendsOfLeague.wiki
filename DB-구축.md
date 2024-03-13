@@ -7,7 +7,7 @@
 ## 1. 이번 시즌 게임에 출전하는 팀 명단
 
 ```python
-#LCK/2024 Season/Spring Season 에 참가하는 팀 가져오기(팀 명, 로스터, 역할, 경기)
+#LCK/2024 Season/Spring Season 에 참가하는 팀 가져오기
 from mwrogue.esports_client import EsportsClient
 import pandas as pd
 
