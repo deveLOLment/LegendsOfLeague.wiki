@@ -5,7 +5,8 @@
 # 🛠️ 해결 방법
 (예시. 팀)
 ## 1. 이번 시즌 게임에 출전하는 팀 명단
-`#LCK/2024 Season/Spring Season 에 참가하는 팀 가져오기(팀 명, 로스터, 역할, 경기)
+
+```#LCK/2024 Season/Spring Season 에 참가하는 팀 가져오기(팀 명, 로스터, 역할, 경기)
 from mwrogue.esports_client import EsportsClient
 import pandas as pd
 
@@ -21,4 +22,5 @@ response = site.cargo_client.query(
 df = pd.DataFrame(response)
 
 with pd.ExcelWriter("lol_data.xlsx", mode='a', if_sheet_exists='overlay') as writer:
-    df.to_excel(writer, index=False, sheet_name='Team')`
+    df.to_excel(writer, index=False, sheet_name='Team')
+```
