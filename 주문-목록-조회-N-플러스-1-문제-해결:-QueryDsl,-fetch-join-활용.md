@@ -5,6 +5,47 @@
 - QueryDsl을 활용하여 가시성을 높이며 쿼리 작성
 - fetch join을 적절히 활용하여 불필요한 쿼리 발생 제거
 
+# 🚀 구체적인 문제(N+1)
+
+현재 위 페이지에 접속했을 때 프론트로부터 얻어올 수 있는 정보는 로그인한 사용자의 id정도이다. 그렇다면 memberId를 통해 사용자가 주문한 목록들을 불러올 수 있는 쿼리를 작성해야 한다.
+
+### 방법
+> 스프링 데이터 JPA를 사용하면 메소드 이름을 적절히 선언만 해주면 손쉽게 원하는 Order 목록을 불러올 수 있다.
+![](https://velog.velcdn.com/images/kjh980328/post/bf9f50d1-f1a6-44d8-a0f5-d215b279d9bb/image.png)
+위와 같이 사용하면 memberId를 매핑시켜 Order 엔티티 중 memberId가 같은 Order만 가져온다.
+
+### 문제점
+```java
+ public static OrderListResponseDto toDto(Order order) {
+        OrderListResponseDto dto = new OrderListResponseDto();
+        Purchase purchase = order.getPurchase();
+        List<OrderItem> orderItemList = order.getOrderItemList();
+        dto.orderId = order.getId();
+        dto.orderCode = order.getOrderCode();
+        dto.purchaseName = purchase.getName();
+        dto.orderDate = order.getOrderDate();
+        dto.totalPrice = order.getTotalOrderPrice();
+        dto.orderStatus = order.getOrderStatus().getDisplayName();
+        orderItemList.stream()
+                .map(oi -> orderItems.add(oi.getName));
+        return dto;
+    }
+```
+
+> 문제는 가져온 Order List 객체를 프론트에 전송하려면, api 스펙에 맞추어 dto로 변환을 하는 과정에서 예상치 못 한 쿼리가 발생한다.
+현재 Order, OrderItem, Purchase는 모두 fetch 전략이 LAZY이기 때문에, 프록시 객체(빈 객체)가 전달되었다는 점이다.
+그렇기 때문에 위 dto로 변환하는 메소드에서
+```java
+Purchase purchase = order.getPurchase();
+List<OrderItem> orderItemList = order.getOrderItemList();
+```
+위 과정에서 진짜 객체를 찾는 쿼리가 추가로 나가게 되는 것이다.
+예를 들어 `List<Order>`의 size가 N이라면,
+order에 맞는 Purchase를 찾기 위한 쿼리 N개 + OrderItemList를 찾기 위한 쿼리 N개가 추가로 나갈 것이다.
+즉, 1 + N + N 개의 쿼리가 데이터베이스로 전송된다.
+
+---
+
 # 🛠️ 해결 방법
 ```java
 public List<Purchase> queryOrderByMember(Long memberId) {
