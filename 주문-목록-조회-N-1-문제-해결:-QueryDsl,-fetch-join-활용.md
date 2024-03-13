@@ -7,28 +7,16 @@
 
 # 🛠️ 해결 방법
 ```java
-public class GlobalExceptionFactory {
-
-    private static final Map<Class<? extends CustomException>, CustomException> exceptionMap 
-                                                                                   = new ConcurrentHashMap<>();
-
-    private GlobalExceptionFactory() {
+public List<Purchase> queryOrderByMember(Long memberId) {
+        return queryFactory.selectFrom(purchase).distinct()
+                .leftJoin(purchase.order, order).fetchJoin()
+                .leftJoin(order.orderItemList).fetchJoin()
+                .leftJoin(order.member, member).fetchJoin()
+                .where(order.member.id.eq(memberId)
+                        .and(order.orderStatus.eq(OrderStatus.SUCCESS)
+                                .or(order.orderStatus.eq(OrderStatus.REFUND))))
+                .fetch();
     }
-
-    public static <T extends CustomException> T getInstance(Class<T> clazz) {
-        synchronized (exceptionMap) {
-            try {
-                if (!exceptionMap.containsKey(clazz)) {
-                    exceptionMap.put(clazz, clazz.getDeclaredConstructor().newInstance());
-                }
-                return clazz.cast(exceptionMap.get(clazz));
-            } catch (Exception e) {
-                throw new RuntimeException("Exception Occurred", e);
-            }
-
-        }
-    }
-}
 ```
 
 자세한 사항은 🔗[Exception 인스턴스 관리](https://scalloped-answer-62b.notion.site/Exception-18bdd8ded7674ad6ad9aa38fbe541dcf?pvs=74) 참고 부탁드립니다.
