@@ -9,9 +9,9 @@
 ```java
 public List<Purchase> queryOrderByMember(Long memberId) {
         return queryFactory.selectFrom(purchase).distinct()
-                .leftJoin(purchase.order, order).fetchJoin()
-                .leftJoin(order.orderItemList).fetchJoin()
-                .leftJoin(order.member, member).fetchJoin()
+                .innerJoin(purchase.order, order).fetchJoin()
+                .innerJoin(order.orderItemList).fetchJoin()
+                .innerJoin(order.member, member).fetchJoin()
                 .where(order.member.id.eq(memberId)
                         .and(order.orderStatus.eq(OrderStatus.SUCCESS)
                                 .or(order.orderStatus.eq(OrderStatus.REFUND))))
