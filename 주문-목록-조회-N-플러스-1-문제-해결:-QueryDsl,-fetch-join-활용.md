@@ -1,7 +1,6 @@
 # 🚧 문제 상황
 - 회원의 주문 목록을 불러오는 데에 있어서 비효율적으로 쿼리가 많이 나가는 문제 발생 (N+1 문제)
 
----
 
 # 🚀 구체적인 문제(N+1)
 
@@ -42,7 +41,6 @@ List<OrderItem> orderItemList = order.getOrderItemList();
 order에 맞는 Purchase를 찾기 위한 쿼리 N개 + OrderItemList를 찾기 위한 쿼리 N개가 추가로 나갈 것이다.
 즉, 1 + N + N 개의 쿼리가 데이터베이스로 전송된다.
 
----
 
 
 
@@ -50,7 +48,6 @@ order에 맞는 Purchase를 찾기 위한 쿼리 N개 + OrderItemList를 찾기 
 - QueryDsl을 활용하여 가시성을 높이며 쿼리 작성
 - fetch join을 적절히 활용하여 불필요한 쿼리 발생 제거
 
----
 
 # 🛠️ 해결 방법
 ```java
