@@ -83,3 +83,8 @@ public class ChatController {
 ```
 - ```enterUser```: 처음 사용자가 입장한 경우, 이전의 채팅 기록과 사용자 정보를 전송합니다.
 - ```sendMessage```: 사용자가 채팅을 입력한 경우 ```SimpMessageSendingOperations``` 통해 사용자들에게 메시지를 전송합니다.
+
+# 📖 학습 자료
+- [[프로젝트] 웹소켓으로 채팅 구현하기 #0. Trade-off & Decision Making](https://velog.io/@bienlee/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-0.-%EC%9B%B9%EC%86%8C%EC%BC%93%EC%9C%BC%EB%A1%9C-%EC%B1%84%ED%8C%85-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
+- [[프로젝트] 웹소켓으로 채팅 구현하기 #1. WebSocket의 이해](https://velog.io/@bienlee/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EC%9B%B9-%EC%86%8C%EC%BC%93%EC%9C%BC%EB%A1%9C-%EC%B1%84%ED%8C%85-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
+- [[프로젝트] 웹소켓으로 채팅 구현하기 #2. 웹소켓 & STOMP](https://velog.io/@bienlee/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9B%B9%EC%86%8C%EC%BC%93%EC%9C%BC%EB%A1%9C-%EC%B1%84%ED%8C%85-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0-2.-%EC%9B%B9%EC%86%8C%EC%BC%93-STOMP)
